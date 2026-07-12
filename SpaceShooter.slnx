@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="SpaceShooter/SpaceShooter.vcxproj" Id="c1047640-587e-4c7e-b499-ee9dd7d1c015" />
+</Solution>
