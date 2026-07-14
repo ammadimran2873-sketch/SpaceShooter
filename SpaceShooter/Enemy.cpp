@@ -1,6 +1,6 @@
 #include "Enemy.h"
+#include "Math.h"
 #include<ctime>
-
 
 Enemy::Enemy()
 	:sprite(texture), xIndex(0), yIndex(0), width(0), height(0),timeGap(0)
@@ -37,21 +37,38 @@ void Enemy::create(unsigned windowWidth, unsigned windowHeight)
 
 }
 
-void Enemy::update(unsigned windowWidth, unsigned windowHeight, float deltaTime)
+void Enemy::update(unsigned windowWidth, unsigned windowHeight, float deltaTime, Sprite playerSprite, int& playerHealth, float& playerHealthBar)
 {
 	for (size_t i = 0; i < enemies.size(); i++)
 	{
-		if (enemies[i].getPosition().y + height <= windowHeight)
-				enemies[i].move(Vector2f(0, 0.75f));
+		if (Math::isIntersected(enemies[i].getGlobalBounds(), playerSprite.getGlobalBounds()))
+		{
+			enemies.erase(enemies.begin() + i);
+			playerHealth -= 10;
+			playerHealthBar -= 20;
+			if (playerHealth <= 0)
+			{
+				playerHealth = 0;
+				playerHealthBar = 0;
+			}
+		}
+		else if (enemies[i].getPosition().y + height <= windowHeight)
+				enemies[i].move(Vector2f(0, 0.25f)*deltaTime);
 		else
 		{
 				enemies.erase(enemies.begin() + i);
+				playerHealth -= 5;
+				playerHealthBar -= 10;
+				if (playerHealth <= 0)
+				{
+					playerHealth = 0;
+					playerHealthBar = 0;
+				}
 		}
 	}
-
-
+	
 	timeGap += deltaTime;
-	if (timeGap >= 750.0f)
+	if (timeGap >= 700.0f)
 	{
 		create(windowWidth, windowHeight);
 		timeGap = 0;

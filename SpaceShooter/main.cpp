@@ -11,7 +11,7 @@ int main()
 	srand(time(0));
 	ContextSettings settings;
 	settings.antiAliasingLevel = 8;
-	unsigned int windowWidth = 1240, windowHeight = 850;
+	unsigned int windowWidth = 800, windowHeight = 800;
 	//---------------------------WindowInitialize------------------------------------
 	RenderWindow window(VideoMode({ windowWidth, windowHeight }), "SpaceShooter", Style::Default, State::Windowed, settings);
 	//---------------------------WindowInitialize------------------------------------
@@ -35,6 +35,7 @@ int main()
 	//---------------------------ObjectsLoad------------------------------------
 	
 	Clock clock;
+	bool gameEnd = 0;
 // Main GameLoop
  	 while(window.isOpen())
 	 { 
@@ -48,10 +49,13 @@ int main()
 				 cout << mouse->position.x << " " << mouse->position.y << '\n';
 			 }
 		 }
-		 Time time = clock.restart();
-		 float deltaTime = time.asMicroseconds()/1000.f;
-		 player.update(windowWidth, windowHeight, deltaTime, bullet);
-		 enemy.update(windowWidth, windowHeight, deltaTime);
+		 if (!gameEnd)
+		 {
+			 Time time = clock.restart();
+			 float deltaTime = time.asMicroseconds() / 1000.f;
+			 player.update(windowWidth, windowHeight, deltaTime, bullet, enemy.enemies, gameEnd);
+			 enemy.update(windowWidth, windowHeight, deltaTime, player.sprite, player.health, player.healthBarSize.x);
+		 }
 		//---------------------------Update------------------------------------
 
 		//----------------------------Draw-------------------------------------

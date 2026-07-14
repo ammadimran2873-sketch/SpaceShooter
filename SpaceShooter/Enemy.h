@@ -12,16 +12,18 @@ private:
 	int xIndex, yIndex;
 	Vector2f scale;
 	Vector2i dimension;
-	vector <Sprite> enemies;
 
 	float timeGap;
+public:
+	vector <Sprite> enemies;
 	float width, height;
+
 public:
 	Enemy();
 	void initialize();
 	void load();
 	void create(unsigned windowWidth, unsigned windowHeight);
-	void update(unsigned windowWidth, unsigned windowHeight, float deltaTime);
+	void update(unsigned windowWidth, unsigned windowHeight, float deltaTime, Sprite playerSprite, int& playerHealth, float& playerHealthBar);
 	void draw(RenderWindow& window);
 };
 

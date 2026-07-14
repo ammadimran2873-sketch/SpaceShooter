@@ -9,6 +9,7 @@ class Bullet
 private:
 	Texture texture;
 	Sprite sprite;
+	RectangleShape boundingRectangle;
 	int xIndex, yIndex;
 	Vector2f scale;
 	Vector2i dimension;
@@ -20,7 +21,7 @@ public:
 	void initialize();
 	void load();
 	void create(Sprite player, float playerWIdth);
-	void update(float deltaTime);
+	void update(float deltaTime, vector<Sprite>& enemySprites, int& points);
 	void draw(RenderWindow& window);
 };
 

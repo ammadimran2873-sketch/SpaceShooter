@@ -1,24 +1,32 @@
 #include "Player.h"
 
 Player::Player()
-	:sprite(texture),width(0),height(0),xIndex(0),yIndex(0),timeGap(0)
+	:sprite(texture), width(0), height(0), xIndex(0), yIndex(0)
+	,health(0), points(0), healthText(font), pointsText(font), gameOver(font), timeGap(0)
 {
 }
 
 void Player::initialize()
 {
-	scale = Vector2f(0.175f, 0.175f);
+	scale = Vector2f(0.2f, 0.2f);
 	dimension = Vector2i(1024, 1024);
 	width = scale.x * dimension.x, height = scale.y * dimension.y;
-	boundingRectangle.setSize(Vector2f(width, height));
-	boundingRectangle.setFillColor(Color::Transparent);
-	boundingRectangle.setOutlineThickness(1.f);
-	boundingRectangle.setOutlineColor(Color::Blue);
+	// Health
+	health = 100;
+	healthBarSize = Vector2f(200.0f, 30.0f);
+	healthBar.setSize(healthBarSize);
+	healthBar.setFillColor(Color::Blue);
+	boundingRectangle.setSize(healthBarSize);
+	boundingRectangle.setFillColor(Color::Black);
+	boundingRectangle.setOutlineThickness(2.f);
+	boundingRectangle.setOutlineColor(Color::White);
+
 }
 
 void Player::load()
 {
-	if (!texture.loadFromFile("Assets/SpaceShip.png"))
+	// Texture
+	if (!texture.loadFromFile("Assets/SpaceShip2.png"))
 	{
 		cout << "Error in loading the Player Image";
 		return;
@@ -27,16 +35,45 @@ void Player::load()
 	yIndex = 0;
 	sprite.setTextureRect(IntRect({ xIndex * dimension.x, yIndex * dimension.y }, {dimension.x, dimension.y}));
 	sprite.setScale(scale);
+
+	// Font
+	if (!font.openFromFile("Font/Times New Romance.otf"))
+	{
+		cout << "Error in loading the Player Image";
+		return;
+	}
+	pointsText.setCharacterSize(25);
+	pointsText.setString("Points :   " + to_string(points));
+	pointsText.setLineSpacing(2);
+	
+	healthText.setCharacterSize(25);
+	healthText.setString("Health :  " + to_string(health));
+	healthText.setLineSpacing(2);
 }
 
 void Player::initialPosition(unsigned windowWidth, unsigned windowHeight)
 {
 	sprite.setPosition(Vector2f(static_cast<float>(windowWidth) / 2 - width/2, static_cast<float>(windowHeight)- height));
-	boundingRectangle.setPosition(sprite.getPosition());
+	//Text
+	pointsText.setPosition(Vector2f(0.0f, 0.0f));
+	healthText.setPosition(Vector2f(0.0f , 30.0f));
+	healthBar.setPosition(Vector2f(4.0f, 70.0f));
+	boundingRectangle.setPosition(healthBar.getPosition());
 }
 
-void Player::update(unsigned windowWidth, unsigned windowHeight, float deltaTime, Bullet& bullet)
+void Player::update(unsigned windowWidth, unsigned windowHeight, float deltaTime, Bullet& bullet, vector<Sprite>& enemySprites, bool& gameEnd)
 {
+	healthText.setString("Health :  " + to_string(health));
+	healthBar.setSize(healthBarSize);
+	if (health == 0)
+	{
+		gameEnd = 1;
+		gameOver.setCharacterSize(40);
+		gameOver.setString("Game Over!\n Points :  "+ to_string(points));
+		gameOver.setLineSpacing(1);
+		gameOver.setPosition(Vector2f(static_cast<float>(windowWidth / 2) - gameOver.getGlobalBounds().size.x / 2, static_cast<float>(windowHeight / 2 - gameOver.getGlobalBounds().size.y / 2)));
+		return;
+	}
 	//left the else part for sound effect
 	if (Keyboard::isKeyPressed(Keyboard::Scancode::Left))
 	{
@@ -94,13 +131,23 @@ void Player::update(unsigned windowWidth, unsigned windowHeight, float deltaTime
 			timeGap = 0;
 		}
 	}
-	bullet.update(deltaTime);
-	boundingRectangle.setPosition(sprite.getPosition());
+	bullet.update(deltaTime, enemySprites, points);
+	pointsText.setString("Points :   " + to_string(points));
+}
+
+void Player::reduceHealth()
+{
+	health -= 10;
+	healthBarSize.x -= 20;
 }
 
 void Player::draw(RenderWindow& window, Bullet& bullet)
 {
 	window.draw(sprite);
 	window.draw(boundingRectangle);
+	window.draw(pointsText);
+	window.draw(healthText);
+	window.draw(healthBar);
+	window.draw(gameOver);
 	bullet.draw(window);
 }
