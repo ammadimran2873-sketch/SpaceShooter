@@ -21,7 +21,7 @@ public:
 	void initialize();
 	void load();
 	void create(Sprite player, float playerWIdth);
-	void update(float deltaTime, vector<Sprite>& enemySprites, int& points);
+	void update(float deltaTime, vector<Sprite>& enemySprites, unsigned int& points);
 	void draw(RenderWindow& window);
 };
 

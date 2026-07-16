@@ -5,7 +5,7 @@ using namespace sf;
 class Math
 {
 public:
-	static bool isIntersected(FloatRect sprite1, FloatRect sprite2);
-	static bool isCollided(FloatRect sprite1, FloatRect sprite2);
+	const static bool isIntersected(FloatRect sprite1, FloatRect sprite2);
+	static bool isContaining(Vector2i source, RectangleShape target);
 };
 

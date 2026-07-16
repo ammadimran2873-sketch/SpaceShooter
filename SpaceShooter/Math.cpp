@@ -1,16 +1,19 @@
 #include "Math.h"
 
-bool Math::isIntersected(FloatRect sprite1, FloatRect sprite2)
+const bool Math::isIntersected(FloatRect sprite1, FloatRect sprite2)
 {
 	if (sprite1.findIntersection(sprite2))
 		return true;
 	return false;
 }
 
-bool Math::isCollided(FloatRect sprite1, FloatRect sprite2)
+bool Math::isContaining(Vector2i source, RectangleShape target)
 {
-	if (((sprite1.position.x >= sprite2.position.x) || (sprite1.position.x + sprite1.size.x >= sprite2.position.x)) && ((sprite1.position.x <= sprite2.position.x + sprite2.size.x) || (sprite1.position.x + sprite1.size.x <= sprite2.position.x + sprite2.size.x)) && ((sprite1.position.y >= sprite2.position.y + sprite2.size.y)))
+	if (((source.x >= target.getPosition().x) && (source.x <= target.getPosition().x + target.getSize().x))
+		&& ((source.y >= target.getPosition().y) && (source.y <= target.getPosition().y + target.getSize().y)))
+	{
 		return true;
+	}
 	return false;
 }
 

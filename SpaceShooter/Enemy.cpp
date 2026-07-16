@@ -3,30 +3,40 @@
 #include<ctime>
 
 Enemy::Enemy()
-	:sprite(texture), xIndex(0), yIndex(0), width(0), height(0),timeGap(0)
+	:sprite(texture), xIndex(0), yIndex(0)
+	,width(0), height(0),timeGap(0), collision(buffer)
 {
 }
 
 void Enemy::initialize()
 {
 	scale = Vector2f(0.75f, 0.75f);
-	dimension = Vector2i(200, 200);
+	dimension = Vector2i(256, 256);
 	width = scale.x * dimension.x, height = scale.y * dimension.y;
 }
 
 void Enemy::load()
 {
-	if (!texture.loadFromFile("Assets/Enemies.png"))
+	if (!texture.loadFromFile("Assets/Enemies2.png"))
 	{
 		cout << "Error in loading the Enemy Image";
 		return;
 	}
 	sprite.setScale(scale);
+
+	// Sound
+	if (!buffer.loadFromFile("Audio/Collision.mp3"))
+	{
+		cout << "Error in Loading Collision sound";
+		return;
+	}
 }
 void Enemy::create(unsigned windowWidth, unsigned windowHeight)
 {
-	xIndex = rand() % 5;
-	yIndex = rand() % 3;
+	//xIndex = rand() % 5;
+	//yIndex = rand() % 3;
+	xIndex = 0;
+	yIndex = 3;
 	sprite.setTextureRect(IntRect({ xIndex * dimension.x, yIndex * dimension.y }, { dimension.x,dimension.y }));
 	float random = static_cast<float>(rand() % (windowWidth + 1));
 	if(random <= width)
@@ -39,13 +49,17 @@ void Enemy::create(unsigned windowWidth, unsigned windowHeight)
 
 void Enemy::update(unsigned windowWidth, unsigned windowHeight, float deltaTime, Sprite playerSprite, int& playerHealth, float& playerHealthBar)
 {
-	for (size_t i = 0; i < enemies.size(); i++)
+	// Intersection with Player
+	for (int i = 0; i < enemies.size() ; i++)
 	{
 		if (Math::isIntersected(enemies[i].getGlobalBounds(), playerSprite.getGlobalBounds()))
 		{
 			enemies.erase(enemies.begin() + i);
+			collision.play();
+			i -= 1;
 			playerHealth -= 10;
 			playerHealthBar -= 20;
+			cout << 'P' << playerHealth << '\n';
 			if (playerHealth <= 0)
 			{
 				playerHealth = 0;
@@ -53,22 +67,28 @@ void Enemy::update(unsigned windowWidth, unsigned windowHeight, float deltaTime,
 			}
 		}
 		else if (enemies[i].getPosition().y + height <= windowHeight)
-				enemies[i].move(Vector2f(0, 0.25f)*deltaTime);
+		{
+			enemies[i].move(Vector2f(0, 0.35f)*deltaTime);
+
+		}
 		else
 		{
-				enemies.erase(enemies.begin() + i);
-				playerHealth -= 5;
-				playerHealthBar -= 10;
-				if (playerHealth <= 0)
-				{
-					playerHealth = 0;
-					playerHealthBar = 0;
-				}
+			enemies.erase(enemies.begin() + i);
+			i -= 1;
+			playerHealth -= 5;
+			playerHealthBar -= 10;
+			cout << 'G' << playerHealth << '\n';
+			if (playerHealth <= 0)
+			{
+				playerHealth = 0;
+				playerHealthBar = 0;
+			}
 		}
 	}
 	
+
 	timeGap += deltaTime;
-	if (timeGap >= 700.0f)
+	if (timeGap >= 460.0f)
 	{
 		create(windowWidth, windowHeight);
 		timeGap = 0;

@@ -35,22 +35,48 @@ void Bullet::create(Sprite player, float playerWidth)
 	boundingRectangle.setPosition(sprite.getPosition());
 }
 
-void Bullet::update(float deltaTime, vector<Sprite>& enemySprites, int& points)
+void Bullet::update(float deltaTime, vector<Sprite>& enemySprites, unsigned int& points)
 {
-	int cnt = enemySprites.size();
-	for (size_t i = 0; i < bullets.size(); i++)
+	for (int i = 0; i < bullets.size(); i++)
 	{
-		if (cnt > 0 && Math::isCollided(bullets[i].getGlobalBounds(), enemySprites[i].getGlobalBounds()))
+		bool collision = 0;
+		for (int j = 0; (j < enemySprites.size()) && (!collision); j++)
 		{
-			enemySprites.erase(enemySprites.begin() + i);
-			bullets.erase(bullets.begin() + i);
-			points += 1;
+			if (Math::isIntersected(bullets[i].getGlobalBounds(), enemySprites[j].getGlobalBounds()))
+			{
+				cout << "inet" << '\n';
+				enemySprites.erase(enemySprites.begin() + j);
+				bullets.erase(bullets.begin() + i);
+				points += 1;
+				j -= 1;
+				collision = 1;
+			}
+			else if (bullets[i].getPosition().y >= 0)
+			{
+				bullets[i].move(Vector2f(0, -1) * deltaTime *1.2f);
+			}
+			else
+			{
+				cout << "window" << '\n';
+				bullets.erase(bullets.begin() + i);
+				j -= 1;
+				collision = 1;
+			}
 		}
-		else if (bullets[i].getPosition().y >= 0)
-			bullets[i].move(Vector2f(0, -1) * deltaTime);
-		else
+		if (!collision && bullets[i].getPosition().y >= 0)
+		{
+			bullets[i].move(Vector2f(0, -1) * deltaTime* 1.2f);
+		}
+		else if(!collision)
+		{
 			bullets.erase(bullets.begin() + i);
-		cnt = cnt - 1;
+			cout << "window NOn" << '\n';
+			i -= 1;
+			collision = 1;
+		}
+		else
+			i -= 1;
+			
 	}
 
 }

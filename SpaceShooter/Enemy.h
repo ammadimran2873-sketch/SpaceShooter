@@ -1,6 +1,7 @@
 #pragma once
 
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 #include<iostream>
 using namespace std;
 using namespace sf;
@@ -12,8 +13,11 @@ private:
 	int xIndex, yIndex;
 	Vector2f scale;
 	Vector2i dimension;
-
 	float timeGap;
+
+	// Sound
+	SoundBuffer buffer;
+	Sound collision;
 public:
 	vector <Sprite> enemies;
 	float width, height;
