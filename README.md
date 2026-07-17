@@ -6,6 +6,28 @@ A 2D Space Shooter game built using C++ and SFML.
 
 
 
+\## Requirements
+
+
+
+Before building this project, you need:
+
+
+
+\- Visual Studio 2022
+
+\- SFML 3.0
+
+
+
+The SFML SDK is \*\*not included\*\* in this repository.
+
+
+
+Download SFML 3.0 and configure your Visual Studio project to use your local SFML installation before building the game.
+
+
+
 \## Features
 
 
