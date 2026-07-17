@@ -1,5 +1,6 @@
 #include "Bullet.h"
 #include "Math.h"
+
 Bullet::Bullet()
 	:sprite(texture), xIndex(0), yIndex(0),width(0),height(0)
 {
@@ -11,15 +12,11 @@ void Bullet::initialize()
 	dimension = Vector2i(1024, 1536);
 	width = scale.x * dimension.x;
 	height = scale.y * dimension.y;
-	boundingRectangle.setSize(Vector2f(width, height));
-	boundingRectangle.setFillColor(Color::Transparent);
-	boundingRectangle.setOutlineThickness(1.f);
-	boundingRectangle.setOutlineColor(Color::Blue);
 }
 
 void Bullet::load()
 {
-	if (!texture.loadFromFile("Assets/Bullet2.png"))
+	if (!texture.loadFromFile("Assets/Bullet.png"))
 	{
 		cout << "Error in loading the Bullet Image";
 		return;
@@ -32,7 +29,6 @@ void Bullet::create(Sprite player, float playerWidth)
 {
 	sprite.setPosition(Vector2f(player.getPosition().x + playerWidth/2 - width/2, player.getPosition().y));
 	bullets.push_back(sprite);
-	boundingRectangle.setPosition(sprite.getPosition());
 }
 
 void Bullet::update(float deltaTime, vector<Sprite>& enemySprites, unsigned int& points)
@@ -65,7 +61,7 @@ void Bullet::update(float deltaTime, vector<Sprite>& enemySprites, unsigned int&
 		}
 		if (!collision && bullets[i].getPosition().y >= 0)
 		{
-			bullets[i].move(Vector2f(0, -1) * deltaTime* 1.2f);
+			bullets[i].move(Vector2f(0, -1) * deltaTime* 1.1f);
 		}
 		else if(!collision)
 		{
@@ -87,5 +83,4 @@ void Bullet::draw(RenderWindow& window)
 	{
 		window.draw(bullets[i]);
 	}
-	window.draw(boundingRectangle);
 }

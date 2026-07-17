@@ -2,6 +2,7 @@
 
 #include <SFML/Graphics.hpp>
 #include<iostream>
+
 using namespace std;
 using namespace sf;
 class Bullet
@@ -9,7 +10,6 @@ class Bullet
 private:
 	Texture texture;
 	Sprite sprite;
-	RectangleShape boundingRectangle;
 	int xIndex, yIndex;
 	Vector2f scale;
 	Vector2i dimension;

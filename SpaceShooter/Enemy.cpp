@@ -9,7 +9,7 @@ Enemy::Enemy()
 
 void Enemy::initialize()
 {
-	scale = Vector2f(0.35f, 0.35f);
+	scale = Vector2f(0.3f, 0.23f);
 	dimension = Vector2i(1024, 1024);
 	width = scale.x * dimension.x, height = scale.y * dimension.y;
 }

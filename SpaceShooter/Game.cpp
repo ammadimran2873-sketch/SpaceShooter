@@ -158,7 +158,7 @@ void Game::loop(RenderWindow& window)
 		}
 		timer = clock.restart();
 		deltaTime = timer.asMicroseconds() / 1000.f;
-		if (startTimer > 5000.0f)
+		if (startTimer > 2000.0f)
 		{
 			if (!end)
 			{
@@ -166,23 +166,23 @@ void Game::loop(RenderWindow& window)
 				enemy.update(windowWidth, windowHeight, deltaTime, player.sprite, player.health, player.healthBarSize.x);
 			}
 			//---------------------------Update------------------------------------
-
-			//----------------------------Draw-------------------------------------
-			window.draw(background);
-			enemy.draw(window);
-			player.draw(window, bullet, end);
-			window.display();
-			window.clear(Color::Black);
-			if (end)
-			{
-				gaveOverTimer += deltaTime;
-				if (gaveOverTimer > 5000.0f)
-				{
-					return;
-				}
-			}
 		}
 		else
 			startTimer += deltaTime;
+		//----------------------------Draw-------------------------------------
+		window.draw(background);
+		enemy.draw(window);
+		player.draw(window, bullet, end);
+		window.display();
+		window.clear(Color::Black);
+		if (end)
+		{
+			gaveOverTimer += deltaTime;
+			if (gaveOverTimer > 5000.0f)
+			{
+				return;
+			}
+		}
+
 	}
 }

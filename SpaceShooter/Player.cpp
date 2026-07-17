@@ -9,7 +9,7 @@ Player::Player()
 
 void Player::initialize()
 {
-	scale = Vector2f(0.2f, 0.2f);
+	scale = Vector2f(0.15f, 0.15f);
 	dimension = Vector2i(1024, 1024);
 	width = scale.x * dimension.x, height = scale.y * dimension.y;
 	// Points
@@ -28,7 +28,7 @@ void Player::initialize()
 void Player::load()
 {
 	// Texture
-	if (!texture.loadFromFile("Assets/SpaceShip2.png"))
+	if (!texture.loadFromFile("Assets/SpaceShip.png"))
 	{
 		cout << "Error in loading the Player Image";
 		return;
