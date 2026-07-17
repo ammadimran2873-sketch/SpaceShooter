@@ -75,3 +75,7 @@ Testing/
 # Build
 Build
 Build/
+
+#Sfml
+sfml-3.0
+sfml-3.0/
