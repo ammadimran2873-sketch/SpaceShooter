@@ -40,7 +40,6 @@ void Bullet::update(float deltaTime, vector<Sprite>& enemySprites, unsigned int&
 		{
 			if (Math::isIntersected(bullets[i].getGlobalBounds(), enemySprites[j].getGlobalBounds()))
 			{
-				cout << "inet" << '\n';
 				enemySprites.erase(enemySprites.begin() + j);
 				bullets.erase(bullets.begin() + i);
 				points += 1;
@@ -53,7 +52,6 @@ void Bullet::update(float deltaTime, vector<Sprite>& enemySprites, unsigned int&
 			}
 			else
 			{
-				cout << "window" << '\n';
 				bullets.erase(bullets.begin() + i);
 				j -= 1;
 				collision = 1;
@@ -66,7 +64,6 @@ void Bullet::update(float deltaTime, vector<Sprite>& enemySprites, unsigned int&
 		else if(!collision)
 		{
 			bullets.erase(bullets.begin() + i);
-			cout << "window NOn" << '\n';
 			i -= 1;
 			collision = 1;
 		}

@@ -61,7 +61,6 @@ void Enemy::update(unsigned windowWidth, unsigned windowHeight, float deltaTime,
 			i -= 1;
 			playerHealth -= 10;
 			playerHealthBar -= 20;
-			cout << 'P' << playerHealth << '\n';
 			if (playerHealth <= 0)
 			{
 				playerHealth = 0;
@@ -80,7 +79,6 @@ void Enemy::update(unsigned windowWidth, unsigned windowHeight, float deltaTime,
 			i -= 1;
 			playerHealth -= 5;
 			playerHealthBar -= 10;
-			cout << 'G' << playerHealth << '\n';
 			if (playerHealth <= 0)
 			{
 				playerHealth = 0;
