@@ -3,6 +3,7 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/Audio.hpp>
 #include<iostream>
+
 using namespace std;
 using namespace sf;
 class Enemy
@@ -16,8 +17,12 @@ private:
 	float timeGap;
 
 	// Sound
-	SoundBuffer buffer;
+	SoundBuffer missedBuffer;
+	Sound missed;
+
+	SoundBuffer collisionBuffer;
 	Sound collision;
+
 public:
 	vector <Sprite> enemies;
 	float width, height;

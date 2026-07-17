@@ -3,7 +3,9 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/Audio.hpp>
 #include<iostream>
+
 #include "Bullet.h"
+
 using namespace std;
 using namespace sf;
 class Player
@@ -11,16 +13,18 @@ class Player
 private:
 	Texture texture;
 	int xIndex, yIndex;
-	RectangleShape boundingRectangle;
 	Vector2f scale;
 	Vector2i dimension;
 	float timeGap;
 
 	Font font;
+	float width, height;
 	Text healthText;
 	Text pointsText;
 	Text gameOver;
+	unsigned int points;
 	RectangleShape healthBar;
+	RectangleShape boundingRectangle;
 
 	// Sound
 	SoundBuffer buffer;
@@ -28,10 +32,9 @@ private:
 	
 public:
 	Sprite sprite;
-	float width, height;
 	int health;
 	Vector2f healthBarSize;
-	unsigned int points;
+
 public:
 	Player();
 	void initialize();

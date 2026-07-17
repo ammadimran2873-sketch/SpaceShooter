@@ -1,8 +1,8 @@
 #include "Player.h"
 
 Player::Player()
-	:sprite(texture), width(0), height(0), xIndex(0), yIndex(0)
-	,healthText(font), pointsText(font)
+	:sprite(texture), width(0), height(0), xIndex(0), yIndex(0),health(0)
+	, points(0), healthText(font), pointsText(font)
 	, gameOver(font), timeGap(0), gunShot(buffer)
 {
 }
@@ -83,16 +83,12 @@ void Player::update(unsigned windowWidth, unsigned windowHeight, float deltaTime
 		gameOver.setPosition(Vector2f(static_cast<float>(windowWidth / 2) - gameOver.getGlobalBounds().size.x / 2, static_cast<float>(windowHeight / 2 - gameOver.getGlobalBounds().size.y / 2)));
 		return;
 	}
-	//left the else part for sound effect
+
 	if (Keyboard::isKeyPressed(Keyboard::Scancode::Left))
 	{
 		if (sprite.getPosition().x >= 0)
 		{
 			sprite.move(Vector2f(-1, 0)*deltaTime);
-		}
-		else
-		{
-
 		}
 
 	}
@@ -102,20 +98,13 @@ void Player::update(unsigned windowWidth, unsigned windowHeight, float deltaTime
 		{
 			sprite.move(Vector2f(1, 0) * deltaTime);
 		}
-		else
-		{
 
-		}
 	}
 	if (Keyboard::isKeyPressed(Keyboard::Scancode::Up))
 	{
 		if (sprite.getPosition().y >= 0)
 		{
 			sprite.move(Vector2f(0, -1) * deltaTime);
-		}
-		else
-		{
-
 		}
 
 	}
@@ -124,10 +113,6 @@ void Player::update(unsigned windowWidth, unsigned windowHeight, float deltaTime
 		if (sprite.getPosition().y + height <= windowHeight)
 		{
 			sprite.move(Vector2f(0, 1) * deltaTime);
-		}
-		else
-		{
-
 		}
 
 	}

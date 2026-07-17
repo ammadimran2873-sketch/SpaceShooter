@@ -1,7 +1,7 @@
 #pragma once
 
-#include<iostream>
 #include <SFML/Graphics.hpp>
+#include<iostream>
 #include<ctime>
 
 #include "Player.h"
@@ -31,6 +31,9 @@ private:
 	Clock clock;
 	Time timer;
 	bool end;
+
+	// Music
+	Music backgroundMusic;
 
 public:
 	unsigned int windowWidth, windowHeight;

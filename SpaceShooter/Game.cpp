@@ -1,5 +1,6 @@
 #include "Game.h"
 #include "Math.h"
+
 Game::Game()
 	: end(0), windowWidth(0), windowHeight(0), background(backgroundTexture)
 	,buttonsOutlineThickness(0), spaceShooter(font), play(font)
@@ -11,7 +12,15 @@ void Game::initialize()
 {
 	srand(time(0));
 	settings.antiAliasingLevel = 8;
-	windowWidth = 1000, windowHeight = 1000;
+	windowWidth = 800, windowHeight = 800;
+	
+	if (!backgroundMusic.openFromFile("Audio/BackgroundMusic.mp3"))
+	{
+		cout << "Error in opening Background music";
+		return;
+	}
+	backgroundMusic.play();
+
 	initializeScreenObjects();
 }
 
@@ -85,6 +94,8 @@ void Game::screen()
 					{
 						initializeLoopObjects();
 						loop(window);
+						play.setString("Play Again");
+						play.setPosition(Vector2f((playButton.getPosition().x + buttonsSize.x / 2) - play.getGlobalBounds().size.x / 2, (playButton.getPosition().y + buttonsSize.y / 2) - play.getGlobalBounds().size.y / 2));
 					}
 				}
 				else
