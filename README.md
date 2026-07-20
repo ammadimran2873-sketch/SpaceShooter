@@ -1,4 +1,4 @@
-\# Space Shooter
+# Space Shooter
 
 
 
@@ -6,7 +6,7 @@ A 2D Space Shooter game built using C++ and SFML.
 
 
 
-\## Requirements
+## Requirements
 
 
 
@@ -28,7 +28,7 @@ Download SFML 3.0 and configure your Visual Studio project to use your local SFM
 
 
 
-\## Features
+## Features
 
 
 
@@ -48,7 +48,7 @@ Download SFML 3.0 and configure your Visual Studio project to use your local SFM
 
 
 
-\## Technologies Used
+## Technologies Used
 
 
 
@@ -60,7 +60,7 @@ Download SFML 3.0 and configure your Visual Studio project to use your local SFM
 
 
 
-\## Controls
+## Controls
 
 
 
@@ -76,7 +76,7 @@ F	      Shoot
 
 
 
-\## Installation
+## Installation
 
 
 
@@ -94,7 +94,7 @@ Watch the full gameplay video on LinkedIn:
 
 (https://www.linkedin.com/posts/muhammad-ammad-imran-88aa37325_gamedevelopment-cplusplus-sfml-ugcPost-7484155905379577856-qXMv/?utm_source=share&utm_medium=member_android&rcm=ACoAAFIzbyoBy0zUCei3IZ7IQkXnJvh0fZCsmus)
 
-\## Author
+## Author
 
 
 
