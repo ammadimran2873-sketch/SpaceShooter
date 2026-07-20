@@ -86,7 +86,13 @@ F	      Shoot
 
 3\. Build and run.
 
+## 🎥 Gameplay Demo
 
+Watch the full gameplay video on LinkedIn:
+
+[▶️ SpaceShooter Gameplay Demo]
+
+(https://www.linkedin.com/posts/muhammad-ammad-imran-88aa37325_gamedevelopment-cplusplus-sfml-ugcPost-7484155905379577856-qXMv/?utm_source=share&utm_medium=member_android&rcm=ACoAAFIzbyoBy0zUCei3IZ7IQkXnJvh0fZCsmus)
 
 \## Author
 
